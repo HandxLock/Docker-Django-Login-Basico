@@ -145,7 +145,11 @@ registerForm.addEventListener("submit", async (e) => {
         window.location.href = "../index.html";
       }, 2000);
     } else {
-      const errorMessage = data.message || "Error desconocido durante el registro.";
+      const errorMessage =
+        data.email?.[0] ||
+        data.message ||
+        "Error desconocido durante el registro.";
+
       setFormMessage(errorMessage, "error");
     }
   } catch (error) {
